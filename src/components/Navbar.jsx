@@ -103,14 +103,26 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       {open && (
-        <div style={mobileMenu}>
-          <button className="mobile-btn" onClick={() => goTo("home")}>Home</button>
-          <button className="mobile-btn" onClick={() => goTo("layanan")}>Layanan</button>
-          <button className="mobile-btn" onClick={() => goTo("pengumuman")}>Informasi</button>
-          <button className="mobile-btn" onClick={() => goTo("profil")}>Profil</button>
-          <button className="mobile-btn" onClick={() => goTo("kontak")}>Kontak</button>
-        </div>
-      )}
+  <div style={mobileMenu}>
+    
+    <a href="/" className="mobile-btn">Home</a>
+    <a href="/#layanan" className="mobile-btn">Layanan</a>
+    <a href="/#pengumuman" className="mobile-btn">Informasi</a>
+    <a href="/#profil" className="mobile-btn">Profil</a>
+    <a href="/#kontak" className="mobile-btn">Kontak</a>
+
+    {/* 🔥 TAMBAHAN LOGIN */}
+    {user ? (
+      <>
+        <a href="/dashboard" style={btnPrimary}>Dashboard</a>
+        <button onClick={logout} style={btnLogout}>Logout</button>
+      </>
+    ) : (
+      <a href="/login" style={btnPrimary}>Login Admin</a>
+    )}
+
+  </div>
+)}
 
       <style>{`
       .menu-desktop {
